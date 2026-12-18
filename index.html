@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11101b">
+  <meta name="description" content="Un laberinto caótico con un vacío central y los panas del gym.">
+  <title>Los Panas del Laberinto</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div class="eyebrow">UN EXPERIMENTO DE SUPERVIVENCIA</div>
+      <h1>LOS PANAS <span>DEL LABERINTO</span></h1>
+      <p>Un laberinto, un vacío gigantesco y seis personajes con muy pocas probabilidades de salir elegantes.</p>
+    </header>
+
+    <section id="setup" class="panel setup-panel">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">ANTES DE ENTRAR</div>
+          <h2>¿A quién vas a controlar?</h2>
+        </div>
+        <span class="small-note">Primera versión · sin estadísticas todavía</span>
+      </div>
+      <div id="characterGrid" class="character-grid" aria-label="Selección de personaje"></div>
+      <div class="setup-bottom">
+        <p>Recoge las 3 reliquias y llega a la salida. No te acerques demasiado al vacío.</p>
+        <button id="startButton" class="primary-button">ENTRAR AL LABERINTO <span>→</span></button>
+      </div>
+    </section>
+
+    <section id="gameShell" class="game-shell hidden">
+      <div class="hud">
+        <div class="hud-person">
+          <span class="hud-label">CONTROLAS A</span>
+          <strong id="activeName">—</strong>
+        </div>
+        <div class="hud-objective">
+          <span class="hud-label">RELIQUIAS</span>
+          <strong id="relicCount">0 / 3</strong>
+        </div>
+        <div class="hud-status" id="statusText">Encuentra las reliquias</div>
+        <button id="pauseButton" class="pause-button" aria-label="Pausar juego">Ⅱ</button>
+      </div>
+
+      <div class="canvas-frame">
+        <canvas id="gameCanvas" width="918" height="594" aria-label="Laberinto del juego"></canvas>
+        <div id="pauseOverlay" class="overlay hidden">
+          <div class="overlay-card">
+            <div class="eyebrow">PAUSA TÉCNICA</div>
+            <h2>Hasta el caos necesita descansar.</h2>
+            <button id="resumeButton" class="primary-button">CONTINUAR</button>
+          </div>
+        </div>
+        <div id="endOverlay" class="overlay hidden">
+          <div class="overlay-card">
+            <div class="eyebrow" id="endEyebrow">FIN DE LA PARTIDA</div>
+            <h2 id="endTitle">La aventura terminó.</h2>
+            <p id="endMessage"></p>
+            <button id="restartButton" class="primary-button">VOLVER A JUGAR</button>
+            <button id="changeCharacterButton" class="secondary-button">CAMBIAR DE PERSONAJE</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-footer">
+        <div class="instructions"><b>PC:</b> WASD o flechas para moverte. <b>Móvil:</b> usa los controles.</div>
+        <div class="legend"><span class="legend-dot relic-dot"></span> Reliquia <span class="legend-dot exit-dot"></span> Salida <span class="legend-dot void-dot"></span> Vacío</div>
+      </div>
+      <div class="mobile-controls" aria-label="Controles táctiles">
+        <button class="control up" data-dir="up" aria-label="Arriba">▲</button>
+        <button class="control left" data-dir="left" aria-label="Izquierda">◀</button>
+        <button class="control down" data-dir="down" aria-label="Abajo">▼</button>
+        <button class="control right" data-dir="right" aria-label="Derecha">▶</button>
+      </div>
+      <button id="backButton" class="text-button">← Volver a selección</button>
+    </section>
+
+    <footer class="page-footer">VERSIÓN 0.1 · HECHO PARA LOS PANAS · LAS ESTADÍSTICAS SE AÑADIRÁN DESPUÉS</footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
